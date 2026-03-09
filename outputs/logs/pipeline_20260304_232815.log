@@ -1,0 +1,147 @@
+2026-03-04 23:28:57,367 - PharmaForecasting - INFO - ================================================================================
+2026-03-04 23:28:57,371 - PharmaForecasting - INFO - PHARMACEUTICAL SALES FORECASTING PIPELINE
+2026-03-04 23:28:57,372 - PharmaForecasting - INFO - Started at: 2026-03-04T23:28:57.372202
+2026-03-04 23:28:57,372 - PharmaForecasting - INFO - ================================================================================
+2026-03-04 23:28:57,372 - PharmaForecasting - INFO - 
+[STEP 1/8] Loading configuration...
+2026-03-04 23:28:57,441 - src.config_manager - INFO - Configuration loaded from config\config.yaml
+2026-03-04 23:28:57,442 - PharmaForecasting - INFO - 
+[STEP 2/8] Loading data...
+2026-03-04 23:28:57,443 - src.data_loader - INFO - Starting data load from salesdaily.csv
+2026-03-04 23:28:57,443 - src.csv_adapter - INFO - Loading CSV from salesdaily.csv
+2026-03-04 23:28:57,475 - src.csv_adapter - INFO - Loaded CSV with encoding=utf-8, sep=','
+2026-03-04 23:28:57,476 - src.csv_adapter - INFO - Raw CSV shape: (2106, 13), columns: ['datum', 'M01AB', 'M01AE', 'N02BA', 'N02BE', 'N05B', 'N05C', 'R03', 'R06', 'Year', 'Month', 'Hour', 'Weekday Name']
+2026-03-04 23:28:57,477 - src.csv_adapter - INFO - Detected WIDE format (drug categories as columns)
+2026-03-04 23:28:57,486 - src.csv_adapter - INFO - Wide format: 8 drug columns detected: ['M01AB', 'M01AE', 'N02BA', 'N02BE', 'N05B', 'N05C', 'R03', 'R06']
+2026-03-04 23:28:57,636 - src.data_loader - INFO - Adaptation report saved to outputs\reports\data_adaptation_report.txt
+2026-03-04 23:28:57,637 - src.data_loader - INFO - Successfully loaded 16,848 records with 6 columns (format: wide)
+2026-03-04 23:28:57,638 - PharmaForecasting - INFO - Loaded 16,848 records, 6 columns
+2026-03-04 23:28:57,640 - PharmaForecasting - INFO - 
+[STEP 3/8] Preprocessing...
+2026-03-04 23:28:57,640 - src.preprocessor - INFO - Starting preprocessing on 16,848 records
+2026-03-04 23:28:57,718 - src.preprocessor - INFO - Column 'units': 1118 outliers detected (bounds: [0.00, 26.55]). Capping values.
+2026-03-04 23:28:57,781 - src.preprocessor - INFO - Preprocessing complete: 16,848 records remaining
+2026-03-04 23:28:57,783 - PharmaForecasting - INFO - ============================================================
+PREPROCESSING SUMMARY
+============================================================
+Records: 16,848
+Columns: 20
+Date range: 2014-01-02 to 2019-10-08
+
+Outlier bounds applied:
+  units: [0.00, 26.55]
+  price: [1.00, 1.00]
+  promotion: [0.00, 0.00]
+
+Imputation values used:
+  units: 4.00
+  price: 1.00
+============================================================
+2026-03-04 23:28:58,822 - PharmaForecasting - INFO - Processed data saved to data\processed\cleaned_data.csv
+2026-03-04 23:28:58,875 - PharmaForecasting - INFO - 
+[STEP 4/8] Feature engineering...
+2026-03-04 23:28:58,905 - src.feature_engineer - INFO - Starting feature engineering...
+2026-03-04 23:28:58,936 - src.feature_engineer - INFO - Creating lag features: [7, 14, 30, 90]
+2026-03-04 23:28:59,014 - src.feature_engineer - INFO - Creating rolling features: windows=[7, 30, 90]
+2026-03-04 23:28:59,435 - src.feature_engineer - INFO - Creating seasonality indices
+2026-03-04 23:28:59,454 - src.feature_engineer - INFO - Creating promotion features
+2026-03-04 23:28:59,488 - src.feature_engineer - INFO - Creating price features
+2026-03-04 23:28:59,555 - src.feature_engineer - INFO - Creating YoY growth features
+2026-03-04 23:29:00,543 - src.feature_engineer - INFO - Creating market concentration features (HHI)
+2026-03-04 23:29:00,636 - src.feature_engineer - INFO - Encoding categorical variables
+2026-03-04 23:29:00,735 - src.feature_engineer - INFO - Dropped 720 rows with NaN from lag/rolling features (16,128 remaining)
+2026-03-04 23:29:00,737 - src.feature_engineer - INFO - Feature engineering complete: 32 new features created
+2026-03-04 23:29:00,739 - PharmaForecasting - INFO - Created 32 features: ['units_lag_7', 'units_lag_14', 'units_lag_30', 'units_lag_90', 'revenue_lag_7', 'revenue_lag_14', 'units_rolling_mean_7', 'units_rolling_std_7', 'units_rolling_min_7', 'units_rolling_max_7']...
+2026-03-04 23:29:00,746 - PharmaForecasting - INFO - 
+[STEP 5/8] Exploratory Data Analysis...
+2026-03-04 23:29:00,757 - src.eda - INFO - Starting Exploratory Data Analysis...
+2026-03-04 23:29:02,800 - src.eda - INFO - Saved: outputs\figures\01_overall_sales_trend.png
+2026-03-04 23:29:07,892 - src.eda - INFO - Saved: outputs\figures\02_time_series_decomposition.png
+2026-03-04 23:29:19,074 - src.eda - INFO - Saved: outputs\figures\03_distributions.png
+2026-03-04 23:29:20,133 - src.eda - INFO - Saved: outputs\figures\04_categorical_analysis.png
+2026-03-04 23:29:22,192 - src.eda - INFO - Saved: outputs\figures\05_correlation_heatmap.png
+2026-03-04 23:29:23,691 - src.eda - INFO - Saved: outputs\figures\06_scatter_analysis.png
+2026-03-04 23:29:25,130 - src.eda - INFO - Saved: outputs\figures\07_seasonal_patterns.png
+2026-03-04 23:29:26,926 - src.eda - INFO - Saved: outputs\figures\08_regional_heatmap.png
+2026-03-04 23:29:29,447 - src.eda - INFO - Saved: outputs\figures\09_product_portfolio_bcg.png
+2026-03-04 23:29:29,455 - src.eda - WARNING - Insufficient promotion data for analysis
+2026-03-04 23:29:29,499 - src.eda - INFO - EDA summary saved to outputs\reports\eda_summary.txt
+2026-03-04 23:29:29,500 - src.eda - INFO - EDA complete. 5 insights discovered.
+2026-03-04 23:29:29,501 - PharmaForecasting - INFO -   Insight 1: Total units sold: 106,576 | Average daily: 53
+2026-03-04 23:29:29,502 - PharmaForecasting - INFO -   Insight 2: Top product: N02BE with 44,995 total units
+2026-03-04 23:29:29,502 - PharmaForecasting - INFO -   Insight 3: Strongest correlation with units: revenue (r=1.000)
+2026-03-04 23:29:29,503 - PharmaForecasting - INFO -   Insight 4: Peak sales month: Jan
+2026-03-04 23:29:29,507 - PharmaForecasting - INFO -   Insight 5: Star products (high growth, high share): M01AB
+2026-03-04 23:29:29,508 - PharmaForecasting - INFO - 
+[STEP 6/8] Training models...
+2026-03-04 23:29:29,529 - PharmaForecasting - INFO - ML features (47): ['price', 'promotion', 'year', 'quarter', 'month', 'week_of_year', 'day_of_week', 'day_of_month', 'is_weekend', 'is_month_start']...
+2026-03-04 23:29:29,564 - src.models - INFO - Train/test split: 12,902 train, 3,226 test (20%)
+2026-03-04 23:29:29,567 - PharmaForecasting - INFO - 
+--- Baseline Models ---
+2026-03-04 23:29:29,600 - src.evaluator - INFO - Model 'Naive': RMSE=16.24, MAE=12.61, MAPE=20.57%, R²=-0.2466
+2026-03-04 23:29:29,647 - src.evaluator - INFO - Model 'Seasonal_Naive': RMSE=18.66, MAE=14.82, MAPE=26.62%, R²=-0.6461
+2026-03-04 23:29:29,677 - src.evaluator - INFO - Model 'Moving_Average_30': RMSE=15.82, MAE=12.18, MAPE=20.05%, R²=-0.1819
+2026-03-04 23:29:29,678 - PharmaForecasting - INFO - 
+--- Time Series Models ---
+2026-03-04 23:29:31,613 - src.models - INFO - pmdarima not available, using default SARIMA parameters
+2026-03-04 23:29:44,912 - src.models - INFO - SARIMA fitted: AIC=12593.4
+2026-03-04 23:29:45,064 - src.evaluator - INFO - Model 'SARIMA': RMSE=15.73, MAE=12.12, MAPE=19.88%, R²=-0.1691
+2026-03-04 23:29:47,564 - src.models - INFO - Exponential Smoothing (additive) fitted
+2026-03-04 23:29:47,883 - src.evaluator - INFO - Model 'Exp_Smoothing': RMSE=15.13, MAE=11.56, MAPE=19.74%, R²=-0.0821
+2026-03-04 23:29:47,889 - src.models - WARNING - Prophet not installed. Skipping Prophet model.
+2026-03-04 23:29:47,890 - PharmaForecasting - INFO - 
+--- Machine Learning Models ---
+2026-03-04 23:29:47,892 - src.models - INFO - Training Ridge regression...
+2026-03-04 23:29:49,759 - src.evaluator - INFO - Model 'Ridge': RMSE=4.17, MAE=2.76, MAPE=85.71%, R²=0.2005
+2026-03-04 23:29:49,786 - src.models - INFO - Training Random Forest...
+2026-03-04 23:30:16,616 - src.evaluator - INFO - Model 'Random_Forest': RMSE=4.44, MAE=3.22, MAPE=123.08%, R²=0.0934
+2026-03-04 23:30:19,052 - src.visualizer - INFO - Saved: outputs\figures\14_feature_importance_random_forest.png
+2026-03-04 23:30:20,435 - src.models - INFO - Training XGBoost...
+2026-03-04 23:30:29,652 - src.evaluator - INFO - Model 'XGBoost': RMSE=4.54, MAE=3.38, MAPE=134.83%, R²=0.0516
+2026-03-04 23:30:35,285 - src.visualizer - INFO - Saved: outputs\figures\14_feature_importance_xgboost.png
+2026-03-04 23:30:35,685 - src.models - INFO - Training LightGBM...
+2026-03-04 23:30:39,130 - src.evaluator - INFO - Model 'LightGBM': RMSE=4.28, MAE=2.85, MAPE=94.53%, R²=0.1557
+2026-03-04 23:30:40,118 - src.visualizer - INFO - Saved: outputs\figures\14_feature_importance_lightgbm.png
+2026-03-04 23:30:40,118 - PharmaForecasting - INFO - 
+--- Ensemble Models ---
+2026-03-04 23:30:40,123 - src.models - INFO - Ensemble weights: {'Ridge': 0.2748480019142337, 'Random_Forest': 0.23542150424329678, 'XGBoost': 0.22407183357068386, 'LightGBM': 0.26565866027178564}
+2026-03-04 23:30:40,131 - src.evaluator - INFO - Model 'Ensemble_Weighted': RMSE=4.21, MAE=2.92, MAPE=104.38%, R²=0.1831
+2026-03-04 23:30:40,132 - PharmaForecasting - INFO - Ensemble weights: {'Ridge': 0.2748480019142337, 'Random_Forest': 0.23542150424329678, 'XGBoost': 0.22407183357068386, 'LightGBM': 0.26565866027178564}
+2026-03-04 23:30:40,150 - src.models - INFO - Stacking ensemble trained with Ridge meta-learner
+2026-03-04 23:30:40,157 - src.evaluator - INFO - Model 'Ensemble_Stacked': RMSE=5.06, MAE=3.86, MAPE=160.33%, R²=-0.1816
+2026-03-04 23:30:40,158 - PharmaForecasting - INFO - 
+[STEP 7/8] Evaluation & visualization...
+2026-03-04 23:30:40,184 - PharmaForecasting - INFO - 
+Model Comparison:
+                        RMSE        MAE        MAPE      sMAPE     RMSLE        R2  Explained_Variance  Forecast_Bias  Direction_Accuracy  N_Samples  Adjusted_R2
+Model                                                                                                                                                            
+Exp_Smoothing      15.132458  11.559841   19.739889  22.999180  0.573814 -0.082094       -2.324598e-02      -3.528927           52.357320      404.0    -0.109628
+SARIMA             15.729295  12.120461   19.882695  24.202864  0.573578 -0.169135        1.654636e-02      -6.268460           52.605459      404.0    -0.198884
+Moving_Average_30  15.815061  12.182595   20.045294  24.311271  0.573768 -0.181919        1.110223e-16      -6.204633           49.627792      404.0    -0.211993
+Naive              16.241740  12.614549   20.566595  25.224980  0.575558 -0.246554        1.110223e-16      -7.223258           49.627792      404.0    -0.278273
+Seasonal_Naive     18.664098  14.816826   26.615293  29.141933  0.607715 -0.646114       -6.299795e-01      -1.847825           47.890819      404.0    -0.688000
+Ridge               4.166295   2.757202   85.712344  75.317000  0.776431  0.200496        2.005891e-01       0.045062           42.635659     3226.0     0.198009
+LightGBM            4.281365   2.852576   94.529608  76.638256  0.795024  0.155722        1.576289e-01       0.203466           50.356589     3226.0     0.153096
+Ensemble_Weighted   4.211339   2.922321  104.381712  76.985903  0.823732  0.183114        1.991491e-01       0.590025           47.937984     3226.0     0.180573
+Random_Forest       4.436632   3.218956  123.076385  80.253412  0.880889  0.093375        1.470586e-01       1.079591           47.782946     3226.0     0.090555
+XGBoost             4.537625   3.382003  134.827416  83.750252  0.909121  0.051630        1.182236e-01       1.202422           50.170543     3226.0     0.048680
+Ensemble_Stacked    5.064918   3.859468  160.332903  87.012065  0.982388 -0.181587       -1.350345e-02       1.910303           48.062016     3226.0    -0.185262
+2026-03-04 23:30:41,919 - src.visualizer - INFO - Saved: outputs\figures\15_model_comparison.png
+2026-03-04 23:30:42,868 - src.visualizer - INFO - Saved: outputs\figures\21_drug_trends.png
+2026-03-04 23:30:43,501 - src.visualizer - INFO - Saved: outputs\figures\12_time_series_comparison.png
+2026-03-04 23:30:44,161 - src.visualizer - INFO - Saved: outputs\figures\16_forecast_ci_sarima.png
+2026-03-04 23:30:45,062 - src.visualizer - INFO - Saved: outputs\figures\22_summary_dashboard.png
+2026-03-04 23:30:45,066 - src.models - INFO - Saved model: outputs\models\ridge_model.pkl
+2026-03-04 23:30:45,945 - src.models - INFO - Saved model: outputs\models\random_forest_model.pkl
+2026-03-04 23:30:46,014 - src.models - INFO - Saved model: outputs\models\xgboost_model.pkl
+2026-03-04 23:30:46,117 - src.models - INFO - Saved model: outputs\models\lightgbm_model.pkl
+2026-03-04 23:30:46,131 - src.evaluator - INFO - Saved model comparison to outputs\reports\model_comparison.csv
+2026-03-04 23:30:46,137 - src.evaluator - INFO - Saved evaluation metrics to outputs\reports\evaluation_metrics.json
+2026-03-04 23:30:46,139 - PharmaForecasting - INFO - 
+[STEP 8/8] Generating business intelligence report...
+2026-03-04 23:30:46,246 - PharmaForecasting - INFO - Business report saved to outputs\reports\business_insights_report.txt
+2026-03-04 23:30:46,265 - PharmaForecasting - INFO - ================================================================================
+2026-03-04 23:30:46,265 - PharmaForecasting - INFO - PIPELINE COMPLETE in 108.9s
+2026-03-04 23:30:46,266 - PharmaForecasting - INFO - Best model: Exp_Smoothing (MAPE: 19.74%)
+2026-03-04 23:30:46,266 - PharmaForecasting - INFO - Results saved to: outputs/
+2026-03-04 23:30:46,266 - PharmaForecasting - INFO - ================================================================================

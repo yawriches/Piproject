@@ -1,0 +1,219 @@
+# =============================================================================
+# PHARMACEUTICAL SALES FORECASTING - CONFIGURATION
+# =============================================================================
+
+# =============================================================================
+# COLUMN MAPPING CONFIGURATION
+# =============================================================================
+# List all possible column names for each required field
+# The system will automatically detect which one exists in your CSV
+
+column_mappings:
+  # Date column (REQUIRED)
+  date:
+    possible_names:
+      - 'Date'
+      - 'date'
+      - 'datum'
+      - 'transaction_date'
+      - 'sale_date'
+      - 'order_date'
+      - 'invoice_date'
+      - 'sales_date'
+      - 'dt'
+      - 'timestamp'
+
+  # Product/Drug column (REQUIRED for transactional format)
+  drug:
+    possible_names:
+      - 'Drug_Name'
+      - 'drug'
+      - 'product'
+      - 'product_name'
+      - 'SKU'
+      - 'drug_id'
+      - 'product_id'
+      - 'item'
+      - 'product_code'
+      - 'medicine'
+      - 'pharmaceutical'
+    optional: true
+    default_value: 'Unknown'
+
+  # Geographic region column (REQUIRED for transactional format)
+  region:
+    possible_names:
+      - 'Region'
+      - 'region'
+      - 'territory'
+      - 'location'
+      - 'area'
+      - 'market'
+      - 'geography'
+      - 'state'
+      - 'country'
+      - 'zone'
+      - 'district'
+    optional: true
+    default_value: 'Default'
+
+  # Units sold column (REQUIRED for transactional format)
+  units:
+    possible_names:
+      - 'Units_Sold'
+      - 'units'
+      - 'quantity'
+      - 'sales_volume'
+      - 'qty'
+      - 'volume'
+      - 'units_shipped'
+      - 'quantity_sold'
+      - 'sales_qty'
+    optional: true
+    default_value: 0
+
+  # Price column (REQUIRED for transactional format)
+  price:
+    possible_names:
+      - 'Price'
+      - 'price'
+      - 'unit_price'
+      - 'price_per_unit'
+      - 'cost'
+      - 'unit_cost'
+      - 'selling_price'
+      - 'list_price'
+    optional: true
+    default_value: 0
+
+  # Promotion spend column (OPTIONAL)
+  promotion:
+    possible_names:
+      - 'Promotion_Spend'
+      - 'promotion'
+      - 'marketing_cost'
+      - 'promo_budget'
+      - 'ad_spend'
+      - 'marketing_spend'
+      - 'advertising'
+      - 'promo_cost'
+    optional: true
+    default_value: 0
+
+# =============================================================================
+# WIDE FORMAT DETECTION (e.g., drug categories as columns)
+# =============================================================================
+# Some datasets have drug categories as separate columns (wide format)
+# The system will auto-detect this pattern
+wide_format:
+  # Known ATC drug category prefixes
+  known_drug_prefixes:
+    - 'M01'
+    - 'N02'
+    - 'N05'
+    - 'R03'
+    - 'R06'
+    - 'A01'
+    - 'A02'
+    - 'B01'
+    - 'C01'
+    - 'D01'
+    - 'G01'
+    - 'H01'
+    - 'J01'
+    - 'L01'
+    - 'P01'
+    - 'S01'
+    - 'V01'
+  # Minimum number of numeric columns to trigger wide format detection
+  min_numeric_cols: 3
+
+# =============================================================================
+# DATE FORMAT DETECTION
+# =============================================================================
+date_formats:
+  - '%Y-%m-%d'
+  - '%m/%d/%Y'
+  - '%d/%m/%Y'
+  - '%Y/%m/%d'
+  - '%d-%b-%Y'
+  - '%Y%m%d'
+  - '%m-%d-%Y'
+  - '%d.%m.%Y'
+  - '%Y.%m.%d'
+  - '%b %d, %Y'
+
+# =============================================================================
+# DATA VALIDATION RULES
+# =============================================================================
+validation:
+  min_rows: 100
+  min_date_range_months: 6
+  max_categories:
+    drug: 500
+    region: 100
+  numeric_ranges:
+    units: [0, 1000000]
+    price: [0, 100000]
+    promotion: [0, 10000000]
+  missing_threshold: 0.5
+
+# =============================================================================
+# NUMERIC FORMAT HANDLING
+# =============================================================================
+numeric_formats:
+  decimal_separators: ['.', ',']
+  thousands_separators: [',', '.', ' ', '']
+
+# =============================================================================
+# MISSING DATA CODES
+# =============================================================================
+missing_indicators:
+  - ''
+  - 'NULL'
+  - 'null'
+  - 'N/A'
+  - 'n/a'
+  - 'NA'
+  - 'NaN'
+  - 'nan'
+  - '-'
+  - '--'
+  - '?'
+  - 'missing'
+  - '-999'
+  - '-9999'
+
+# =============================================================================
+# PIPELINE PARAMETERS
+# =============================================================================
+pipeline:
+  random_seed: 42
+  test_size: 0.2
+  cv_folds: 5
+  n_jobs: -1
+  forecast_horizon: 30
+
+# =============================================================================
+# FEATURE ENGINEERING
+# =============================================================================
+features:
+  lag_periods: [7, 14, 30, 90]
+  rolling_windows: [7, 30, 90]
+
+# =============================================================================
+# VISUALIZATION
+# =============================================================================
+visualization:
+  figure_size: [14, 7]
+  dpi: 150
+  style: 'seaborn-v0_8-whitegrid'
+  color_palette:
+    - '#2E86AB'
+    - '#A23B72'
+    - '#F18F01'
+    - '#C73E1D'
+    - '#3B1F2B'
+    - '#44BBA4'
+    - '#E94F37'
+    - '#393E41'

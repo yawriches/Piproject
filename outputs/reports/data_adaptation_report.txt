@@ -1,0 +1,38 @@
+================================================================================
+CSV ADAPTER REPORT
+================================================================================
+
+FORMAT: Wide (drug categories as columns)
+  Date column: datum
+  Drug columns (8): ['M01AB', 'M01AE', 'N02BA', 'N02BE', 'N05B', 'N05C', 'R03', 'R06']
+  Metadata columns: ['Hour', 'Month', 'Weekday Name', 'Year']
+
+COLUMN MAPPING:
+--------------------------------------------------------------------------------
+
+[OK] Exact Matches Found:
+  - date            <- datum
+
+DATA VALIDATION:
+--------------------------------------------------------------------------------
+
+[OK] All validation checks passed
+
+================================================================================
+
+============================================================
+DATA QUALITY SUMMARY
+============================================================
+Total records: 16,848
+Columns: 6
+Date range: 2014-01-02 00:00:00 to 2019-10-08 00:00:00
+Unique drugs: 8
+Unique regions: 1
+
+Missing values:
+
+Numeric summary:
+  units: mean=7.57, std=10.90, min=0.00, max=161.00
+  price: mean=1.00, std=0.00, min=1.00, max=1.00
+  promotion: mean=0.00, std=0.00, min=0.00, max=0.00
+============================================================

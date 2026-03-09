@@ -1,0 +1,85 @@
+# =============================================================================
+# PHARMACEUTICAL SALES FORECASTING - CONFIGURATION TEMPLATE
+# =============================================================================
+# Copy this file to config.yaml and customize for your dataset
+# =============================================================================
+
+# Map your CSV column names here. Add your actual column names to possible_names.
+column_mappings:
+  date:
+    possible_names:
+      - 'your_date_column'     # <-- Replace with your date column name
+      - 'Date'
+      - 'date'
+  drug:
+    possible_names:
+      - 'your_drug_column'     # <-- Replace with your drug/product column name
+      - 'Drug_Name'
+      - 'product'
+  region:
+    possible_names:
+      - 'your_region_column'   # <-- Replace with your region column name
+      - 'Region'
+      - 'territory'
+  units:
+    possible_names:
+      - 'your_units_column'    # <-- Replace with your units/quantity column name
+      - 'Units_Sold'
+      - 'quantity'
+  price:
+    possible_names:
+      - 'your_price_column'    # <-- Replace with your price column name
+      - 'Price'
+      - 'unit_price'
+  promotion:
+    possible_names:
+      - 'your_promo_column'    # <-- Replace with your promotion column name
+      - 'Promotion_Spend'
+    optional: true
+    default_value: 0
+
+date_formats:
+  - '%Y-%m-%d'
+  - '%m/%d/%Y'
+  - '%d/%m/%Y'
+
+validation:
+  min_rows: 100
+  min_date_range_months: 6
+  max_categories:
+    drug: 500
+    region: 100
+  numeric_ranges:
+    units: [0, 1000000]
+    price: [0, 100000]
+    promotion: [0, 10000000]
+  missing_threshold: 0.5
+
+missing_indicators:
+  - ''
+  - 'NULL'
+  - 'N/A'
+  - 'NA'
+  - 'NaN'
+  - '-'
+
+pipeline:
+  random_seed: 42
+  test_size: 0.2
+  cv_folds: 5
+  n_jobs: -1
+  forecast_horizon: 30
+
+features:
+  lag_periods: [7, 14, 30, 90]
+  rolling_windows: [7, 30, 90]
+
+visualization:
+  figure_size: [14, 7]
+  dpi: 150
+  style: 'seaborn-v0_8-whitegrid'
+  color_palette:
+    - '#2E86AB'
+    - '#A23B72'
+    - '#F18F01'
+    - '#C73E1D'

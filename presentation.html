@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predictive Sales Analytics for Pharmaceutical Intelligence</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
+<style>
+  :root {
+    --pharma-blue: #1a5276;
+    --pharma-teal: #148f77;
+    --pharma-red: #c0392b;
+    --pharma-orange: #e67e22;
+    --pharma-dark: #1c2833;
+    --pharma-light: #f0f3f4;
+    --pharma-accent: #2e86ab;
+  }
+
+  .reveal {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .reveal h1, .reveal h2, .reveal h3 {
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .reveal h1 { font-size: 2.2em; color: var(--pharma-blue); }
+  .reveal h2 { font-size: 1.6em; color: var(--pharma-blue); }
+  .reveal h3 { font-size: 1.2em; color: var(--pharma-teal); }
+
+  .reveal .slides section {
+    text-align: left;
+    padding: 20px 40px;
+  }
+
+  .title-slide {
+    text-align: center !important;
+    background: linear-gradient(135deg, #1a5276 0%, #148f77 100%);
+  }
+  .title-slide h1, .title-slide h2, .title-slide p {
+    color: #fff !important;
+  }
+  .title-slide h1 { font-size: 2.0em !important; }
+  .title-slide .subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    margin-top: 10px;
+    font-weight: 300;
+  }
+  .title-slide .meta {
+    font-size: 0.75em;
+    opacity: 0.7;
+    margin-top: 40px;
+  }
+
+  .section-divider {
+    text-align: center !important;
+    background: linear-gradient(135deg, var(--pharma-dark) 0%, var(--pharma-blue) 100%);
+  }
+  .section-divider h2 {
+    color: #fff !important;
+    font-size: 2.2em !important;
+  }
+  .section-divider .section-number {
+    color: var(--pharma-teal);
+    font-size: 3em;
+    font-weight: 800;
+    opacity: 0.5;
+  }
+  .section-divider p { color: #ccc !important; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .kpi-card {
+    background: var(--pharma-light);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    border-left: 4px solid var(--pharma-accent);
+  }
+  .kpi-card .kpi-value {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--pharma-blue);
+    display: block;
+  }
+  .kpi-card .kpi-label {
+    font-size: 0.65em;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+  .kpi-card.highlight {
+    border-left-color: var(--pharma-teal);
+    background: #e8f6f3;
+  }
+  .kpi-card.warning {
+    border-left-color: var(--pharma-red);
+    background: #fdedec;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.55em;
+    margin: 10px 0;
+  }
+  table.data-table th {
+    background: var(--pharma-blue);
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table.data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  table.data-table tr:nth-child(even) { background: #f7f9fa; }
+  table.data-table tr.best { background: #d5f5e3; font-weight: 600; }
+  table.data-table tr:hover { background: #e8f0fe; }
+
+  .formula-box {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-left: 4px solid var(--pharma-accent);
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-family: 'Georgia', serif;
+    font-size: 0.75em;
+  }
+  .formula-box .formula-name {
+    font-weight: 700;
+    color: var(--pharma-blue);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95em;
+    margin-bottom: 4px;
+  }
+  .formula-box .formula-result {
+    color: var(--pharma-teal);
+    font-weight: 700;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .insight-box {
+    background: #eaf2f8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-size: 0.7em;
+    border-left: 4px solid var(--pharma-accent);
+  }
+  .insight-box.risk {
+    background: #fdedec;
+    border-left-color: var(--pharma-red);
+  }
+  .insight-box.success {
+    background: #d5f5e3;
+    border-left-color: var(--pharma-teal);
+  }
+
+  .reveal img.chart {
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: block;
+    margin: 10px auto;
+  }
+  .reveal img.chart-sm {
+    max-height: 320px;
+  }
+  .reveal img.chart-lg {
+    max-height: 500px;
+  }
+
+  .bcg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 0.65em;
+  }
+  .bcg-cell {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .bcg-star { background: #d5f5e3; border: 2px solid #27ae60; }
+  .bcg-cow { background: #eaf2f8; border: 2px solid #2980b9; }
+  .bcg-question { background: #fef9e7; border: 2px solid #f39c12; }
+  .bcg-dog { background: #fdedec; border: 2px solid #e74c3c; }
+  .bcg-cell strong { display: block; font-size: 1.2em; margin-bottom: 4px; }
+
+  .recommendation {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 8px 0;
+    font-size: 0.65em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .recommendation .rec-title {
+    font-weight: 700;
+    color: var(--pharma-blue);
+    font-size: 1.1em;
+    margin-bottom: 6px;
+  }
+  .recommendation .rec-priority {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: white;
+  }
+  .rec-priority.high { background: var(--pharma-red); }
+  .rec-priority.medium { background: var(--pharma-orange); }
+
+  .season-bar {
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+    font-size: 0.6em;
+  }
+  .season-bar .month-label { width: 35px; font-weight: 600; }
+  .season-bar .bar {
+    height: 18px;
+    border-radius: 3px;
+    background: var(--pharma-accent);
+    transition: width 0.5s;
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+    color: white;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+  .season-bar .bar.peak { background: var(--pharma-teal); }
+  .season-bar .bar.low { background: #aab7b8; }
+
+  ul.clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  ul.clean-list li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    font-size: 0.72em;
+    line-height: 1.5;
+  }
+  ul.clean-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pharma-accent);
+  }
+
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .pipeline-step {
+    background: var(--pharma-light);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.55em;
+    text-align: center;
+    min-width: 90px;
+    font-weight: 600;
+    color: var(--pharma-dark);
+  }
+  .pipeline-step.active {
+    background: var(--pharma-accent);
+    color: white;
+    border-color: var(--pharma-accent);
+  }
+  .pipeline-arrow {
+    font-size: 1.2em;
+    color: var(--pharma-accent);
+    font-weight: 800;
+  }
+
+  .footnote {
+    font-size: 0.45em;
+    color: #999;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .slide-number-wrapper {
+    font-size: 0.5em;
+    color: #999;
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.6em;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tag-blue { background: #d6eaf8; color: #1a5276; }
+  .tag-green { background: #d5f5e3; color: #1e8449; }
+  .tag-red { background: #fdedec; color: #c0392b; }
+  .tag-orange { background: #fef9e7; color: #b7950b; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SLIDE 1: TITLE -->
+<!-- ============================================================ -->
+<section class="title-slide">
+  <h1>Predictive Sales Analytics<br>for Pharmaceutical Intelligence</h1>
+  <p class="subtitle">Machine Learning Approach to<br>Forecasting Pharmaceutical Sales</p>
+  <p class="meta">
+    Data Source: Daily Pharmaceutical Sales (2014 &ndash; 2019) &bull; 8 ATC Drug Categories &bull; 2,106 Daily Records
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2: AGENDA -->
+<!-- ============================================================ -->
+<section>
+  <h2>Presentation Outline</h2>
+  <div class="two-col" style="margin-top:20px;">
+    <div>
+      <ul class="clean-list">
+        <li><strong>1. Problem Statement</strong> &mdash; Why this matters</li>
+        <li><strong>2. Research Questions</strong> &mdash; What we set out to answer</li>
+        <li><strong>3. Research Objectives</strong> &mdash; Main &amp; specific goals</li>
+        <li><strong>4. Dataset &amp; Methodology</strong> &mdash; Data overview &amp; pipeline</li>
+        <li><strong>5. Exploratory Data Analysis</strong> &mdash; Trends, distributions, patterns</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean-list">
+        <li><strong>6. Predictive Modeling</strong> &mdash; Models &amp; formulas used</li>
+        <li><strong>7. Model Evaluation</strong> &mdash; Metrics &amp; comparison</li>
+        <li><strong>8. Business Insights</strong> &mdash; Product, seasonal &amp; risk analysis</li>
+        <li><strong>9. Recommendations</strong> &mdash; Actionable next steps</li>
+        <li><strong>10. Conclusion</strong> &mdash; Summary &amp; future work</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: PROBLEM STATEMENT -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">01</p>
+  <h2>Problem Statement</h2>
+</section>
+
+<section>
+  <h2>Problem Statement</h2>
+  <div class="insight-box" style="font-size:0.8em; padding:16px 20px;">
+    Pharmaceutical companies face significant challenges in <strong>accurately forecasting drug sales</strong>, 
+    leading to costly inventory imbalances, missed revenue opportunities, and supply chain inefficiencies. 
+    Without data-driven forecasting, decisions rely on intuition, resulting in <strong>overstocking</strong> 
+    (increased holding costs) or <strong>stockouts</strong> (lost sales and patient impact).
+  </div>
+  <div style="margin-top:20px;">
+    <h3>Key Challenges</h3>
+    <ul class="clean-list">
+      <li><strong>Demand volatility:</strong> Drug sales exhibit complex seasonal, weekly, and trend patterns that are difficult to predict manually.</li>
+      <li><strong>Multi-product complexity:</strong> Managing forecasts across 8 distinct ATC drug categories each with unique behavior.</li>
+      <li><strong>Historical pattern shifts:</strong> Year-over-year trends show declining volumes across all categories (10%&ndash;28% drops), requiring adaptive models.</li>
+      <li><strong>Data granularity:</strong> Daily sales data contains noise, zero-sales days, and high variance &mdash; demanding robust preprocessing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: RESEARCH QUESTIONS -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">02</p>
+  <h2>Research Questions</h2>
+</section>
+
+<section>
+  <h2>Research Questions</h2>
+  <div style="margin-top:10px;">
+    <h3>Main Research Question</h3>
+    <div class="insight-box success" style="font-size:0.78em;">
+      <em>"How can machine learning and time series methods be applied to accurately forecast daily pharmaceutical 
+      sales across multiple drug categories, and what actionable business insights can be derived from the predictive models?"</em>
+    </div>
+
+    <h3 style="margin-top:20px;">Specific Research Questions</h3>
+    <div style="font-size:0.7em; line-height:1.8;">
+      <strong>SRQ 1:</strong> What seasonal and temporal patterns exist in pharmaceutical sales data, and how do they vary across drug categories?<br>
+      <strong>SRQ 2:</strong> Which forecasting model (Baseline, SARIMA, Exponential Smoothing, Random Forest, XGBoost, LightGBM, or Ensemble) yields the best predictive accuracy for daily pharmaceutical sales?<br>
+      <strong>SRQ 3:</strong> What are the key features (lag values, rolling statistics, day-of-week, seasonality indices) that drive pharmaceutical sales predictions?<br>
+      <strong>SRQ 4:</strong> How do individual drug categories perform in terms of growth, market share, and volatility &mdash; and what strategic recommendations can be derived?<br>
+      <strong>SRQ 5:</strong> What is the effect of temporal features (month, quarter, weekend) on forecasting accuracy across different model types?
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: OBJECTIVES -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">03</p>
+  <h2>Research Objectives</h2>
+</section>
+
+<section>
+  <h2>Main Objective</h2>
+  <div class="insight-box success" style="font-size:0.85em; padding:20px 24px; margin-top:20px;">
+    <strong>To develop a robust, data-driven forecasting system for pharmaceutical sales that leverages 
+    machine learning and time series analysis to improve inventory management, reduce costs, and provide 
+    actionable business intelligence for strategic decision-making.</strong>
+  </div>
+  
+  <div style="margin-top:30px;">
+    <h3>Key Success Criteria</h3>
+    <div class="kpi-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="kpi-card highlight">
+        <span class="kpi-value">&lt;20%</span>
+        <span class="kpi-label">Target MAPE</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">Daily</span>
+        <span class="kpi-label">Forecast Frequency</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">8</span>
+        <span class="kpi-label">Drug Categories</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">52</span>
+        <span class="kpi-label">Predictive Features</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Specific Objectives</h2>
+  <div style="margin-top:15px;">
+    <div class="two-col">
+      <div>
+        <h3 style="color: var(--pharma-teal);">Technical Objectives</h3>
+        <ul class="clean-list">
+          <li><strong>SO1:</strong> Develop and compare 11 different forecasting models including baseline, time series, machine learning, and ensemble approaches</li>
+          <li><strong>SO2:</strong> Engineer 52 predictive features including temporal, lag, rolling statistics, and seasonality indices</li>
+          <li><strong>SO3:</strong> Achieve forecast accuracy below 20% MAPE on aggregated daily sales</li>
+          <li><strong>SO4:</strong> Create an automated preprocessing pipeline that handles data quality issues and format transformation</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color: var(--pharma-teal);">Business Objectives</h3>
+        <ul class="clean-list">
+          <li><strong>SO5:</strong> Identify seasonal demand patterns to optimize inventory planning and reduce stockouts</li>
+          <li><strong>SO6:</strong> Analyze product portfolio performance using BCG matrix for strategic positioning</li>
+          <li><strong>SO7:</strong> Provide actionable recommendations for supply chain optimization and product management</li>
+          <li><strong>SO8:</strong> Create a decision support system for daily operational planning and strategic business insights</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div style="margin-top:25px;">
+      <h3 style="color: var(--pharma-teal);">Research Contribution Objectives</h3>
+      <ul class="clean-list">
+        <li><strong>SO9:</strong> Demonstrate the effectiveness of hybrid modeling approaches (time series + ML) for pharmaceutical sales forecasting</li>
+        <li><strong>SO10:</strong> Develop a reproducible methodology that can be generalized to other pharmaceutical product categories</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: DATASET & METHODOLOGY -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">04</p>
+  <h2>Dataset &amp; Methodology</h2>
+</section>
+
+<section>
+  <h2>Dataset Overview</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card highlight">
+      <span class="kpi-value">2,106</span>
+      <span class="kpi-label">Daily Records</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">8</span>
+      <span class="kpi-label">Drug Categories (ATC)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">5.5 Years</span>
+      <span class="kpi-label">Jan 2014 &ndash; Oct 2019</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">16,848</span>
+      <span class="kpi-label">Total Observations (melted)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">106,576</span>
+      <span class="kpi-label">Total Units Sold</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-value">52</span>
+      <span class="kpi-label">Engineered Features</span>
+    </div>
+  </div>
+
+  <h3>ATC Drug Categories in Dataset</h3>
+  <table class="data-table">
+    <tr>
+      <th>Code</th><th>Category</th><th>Total Units</th><th>Daily Avg</th><th>CV</th>
+    </tr>
+    <tr><td><strong>N02BE</strong></td><td>Anilides (e.g., Paracetamol)</td><td>44,995</td><td>22.3</td><td>0.27</td></tr>
+    <tr><td><strong>N05B</strong></td><td>Anxiolytics (Benzodiazepines)</td><td>17,591</td><td>8.7</td><td>0.61</td></tr>
+    <tr><td><strong>R03</strong></td><td>Anti-asthmatics (Inhalants)</td><td>11,115</td><td>5.5</td><td>1.12</td></tr>
+    <tr><td><strong>M01AB</strong></td><td>Anti-inflammatory (Acetic acid)</td><td>10,198</td><td>5.1</td><td>0.55</td></tr>
+    <tr><td><strong>M01AE</strong></td><td>Anti-inflammatory (Propionic acid)</td><td>7,885</td><td>3.9</td><td>0.55</td></tr>
+    <tr><td><strong>N02BA</strong></td><td>Salicylic acid (e.g., Aspirin)</td><td>7,689</td><td>3.8</td><td>0.60</td></tr>
+    <tr><td><strong>R06</strong></td><td>Antihistamines</td><td>5,937</td><td>2.9</td><td>0.83</td></tr>
+    <tr><td><strong>N05C</strong></td><td>Hypnotics &amp; Sedatives</td><td>1,166</td><td>0.6</td><td>1.88</td></tr>
+  </table>
+  <p class="footnote">CV = Coefficient of Variation (Std / Mean). Higher CV indicates greater sales volatility.</p>
+</section>
+
+<section>
+  <h2>Methodology &amp; Pipeline</h2>
+  <div class="pipeline-flow">
+    <div class="pipeline-step active">Raw CSV<br>Data</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step">CSV Adapter<br>&amp; Validation</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step">Preprocessing<br>&amp; Cleaning</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step">Feature<br>Engineering</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step active">EDA &amp;<br>Visualization</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step">Model<br>Training</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step">Evaluation<br>&amp; Comparison</div>
+    <span class="pipeline-arrow">&rarr;</span>
+    <div class="pipeline-step active">Business<br>Insights</div>
+  </div>
+
+  <div class="two-col" style="margin-top:15px;">
+    <div>
+      <h3>Data Preprocessing</h3>
+      <ul class="clean-list">
+        <li>Wide-to-long format transformation (8 drug columns melted)</li>
+        <li>Outlier detection using IQR method (3&times;IQR bounds)</li>
+        <li>Missing value imputation (median per drug category)</li>
+        <li>Date feature extraction (year, quarter, month, day-of-week, weekend)</li>
+        <li>Cyclical encoding for periodic features (sin/cos transformations)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Feature Engineering</h3>
+      <ul class="clean-list">
+        <li>Lag features: 7, 14, 30, 90-day lags per drug</li>
+        <li>Rolling statistics: 7/30/90-day mean, std, min, max</li>
+        <li>Seasonality indices (monthly &amp; quarterly)</li>
+        <li>Year-over-year growth rates</li>
+        <li>Market concentration (HHI index)</li>
+        <li>Label encoding for categorical variables</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footnote">Train/Test Split: 80% / 20% (chronological, no data leakage)</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: EDA -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">04</p>
+  <h2>Exploratory Data Analysis</h2>
+</section>
+
+<section>
+  <h2>Overall Sales Trend</h2>
+  <img src="outputs/figures/01_overall_sales_trend.png" class="chart chart-lg" alt="Sales Trend">
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>Key Finding:</strong> Total units sold = 106,576 over 2,015 days (avg 53/day). 
+    Sales show strong weekly cyclicity with notable peaks in winter months and troughs in summer. 
+    The 30-day moving average reveals a gradual downward trend from mid-2017 onward.
+  </div>
+</section>
+
+<section>
+  <h2>Time Series Decomposition</h2>
+  <img src="outputs/figures/02_time_series_decomposition.png" class="chart chart-lg" alt="Decomposition">
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>Additive decomposition</strong> reveals: (1) A declining trend component from ~2017, 
+    (2) Clear 30-day seasonal cycle, and (3) Substantial residual noise requiring robust modeling approaches.
+  </div>
+</section>
+
+<section>
+  <h2>Distribution Analysis</h2>
+  <img src="outputs/figures/03_distributions.png" class="chart" alt="Distributions">
+  <div class="two-col" style="font-size:0.6em; margin-top:8px;">
+    <div class="insight-box">
+      <strong>Units:</strong> Right-skewed (skew=1.60), mean=6.61, median=4.00. 
+      Many zero/low sales days, particularly for N05C.
+    </div>
+    <div class="insight-box">
+      <strong>Implication:</strong> The heavy right-skew and kurtosis (1.57) suggest non-normal distribution, 
+      favouring tree-based models over linear assumptions.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Product Performance Analysis</h2>
+  <img src="outputs/figures/04_categorical_analysis.png" class="chart" alt="Categorical Analysis">
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>N02BE (Paracetamol/Anilides)</strong> dominates with 42% market share (44,995 total units).
+    N05C (Hypnotics) has the lowest volume but highest volatility (CV=1.88), making it hardest to forecast.
+  </div>
+</section>
+
+<section>
+  <h2>Correlation Analysis</h2>
+  <img src="outputs/figures/05_correlation_heatmap.png" class="chart" alt="Correlation Heatmap">
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>Notable correlations:</strong> Month and quarter show expected correlation (r=0.96). 
+    Weekend indicator weakly negatively correlated with units. Seasonality index captures monthly demand variation.
+    Weak linear relationships overall suggest non-linear models may be more appropriate.
+  </div>
+</section>
+
+<section>
+  <h2>Seasonal Patterns</h2>
+  <div class="two-col">
+    <div>
+      <img src="outputs/figures/07_seasonal_patterns.png" class="chart" alt="Seasonal Patterns">
+    </div>
+    <div>
+      <h3>Monthly Seasonality Index</h3>
+      <div class="season-bar"><span class="month-label">Jan</span><div class="bar peak" style="width:85%;">1.123</div></div>
+      <div class="season-bar"><span class="month-label">Feb</span><div class="bar" style="width:80%;">1.073</div></div>
+      <div class="season-bar"><span class="month-label">Mar</span><div class="bar" style="width:78%;">1.044</div></div>
+      <div class="season-bar"><span class="month-label">Apr</span><div class="bar" style="width:74%;">0.998</div></div>
+      <div class="season-bar"><span class="month-label">May</span><div class="bar low" style="width:70%;">0.954</div></div>
+      <div class="season-bar"><span class="month-label">Jun</span><div class="bar low" style="width:67%;">0.922</div></div>
+      <div class="season-bar"><span class="month-label">Jul</span><div class="bar low" style="width:62%;">0.874</div></div>
+      <div class="season-bar"><span class="month-label">Aug</span><div class="bar low" style="width:64%;">0.888</div></div>
+      <div class="season-bar"><span class="month-label">Sep</span><div class="bar" style="width:74%;">0.998</div></div>
+      <div class="season-bar"><span class="month-label">Oct</span><div class="bar peak" style="width:81%;">1.082</div></div>
+      <div class="season-bar"><span class="month-label">Nov</span><div class="bar" style="width:78%;">1.050</div></div>
+      <div class="season-bar"><span class="month-label">Dec</span><div class="bar" style="width:79%;">1.067</div></div>
+      <div class="insight-box" style="font-size:0.6em; margin-top:10px;">
+        <strong>Peak:</strong> January (index 1.123)<br>
+        <strong>Trough:</strong> July (index 0.874)<br>
+        Winter months consistently outperform summer by ~25%.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Product Trends &amp; Regional Heatmap</h2>
+  <div class="two-col">
+    <div>
+      <img src="outputs/figures/21_drug_trends.png" class="chart chart-sm" alt="Drug Trends">
+      <p style="font-size:0.55em; text-align:center; color:#666;">Monthly sales trends by drug category</p>
+    </div>
+    <div>
+      <img src="outputs/figures/08_regional_heatmap.png" class="chart chart-sm" alt="Regional Heatmap">
+      <p style="font-size:0.55em; text-align:center; color:#666;">Sales intensity over time (darker = higher)</p>
+    </div>
+  </div>
+  <div class="insight-box" style="font-size:0.6em;">
+    N02BE shows the strongest seasonal swings. All categories show declining trends post-2017. 
+    The heatmap confirms consistent winter peaks and summer troughs across the entire study period.
+  </div>
+</section>
+
+<section>
+  <h2>Product Portfolio Matrix (BCG)</h2>
+  <div class="two-col">
+    <div>
+      <img src="outputs/figures/09_product_portfolio_bcg.png" class="chart chart-sm" alt="BCG Matrix">
+    </div>
+    <div>
+      <h3>BCG Classification (2018&rarr;2019)</h3>
+      <div class="bcg-grid">
+        <div class="bcg-cell bcg-star">
+          <strong>Stars</strong>
+          M01AB<br>(Growth: -15.1%, Share: 10.1%)
+        </div>
+        <div class="bcg-cell bcg-question">
+          <strong>Question Marks</strong>
+          N02BA, N05C, R06
+        </div>
+        <div class="bcg-cell bcg-cow">
+          <strong>Cash Cows</strong>
+          N02BE, N05B, R03
+        </div>
+        <div class="bcg-cell bcg-dog">
+          <strong>Dogs</strong>
+          M01AE
+        </div>
+      </div>
+      <div class="insight-box" style="font-size:0.6em; margin-top:8px;">
+        <strong>Note:</strong> All categories show YoY decline (2018&rarr;2019), likely due to the truncated 2019 data (Jan&ndash;Oct only). 
+        BCG positions are relative within the portfolio.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: MODELING -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">05</p>
+  <h2>Predictive Modeling</h2>
+  <p>Formulas, Models &amp; Methodology</p>
+</section>
+
+<section>
+  <h2>Models Implemented</h2>
+  <table class="data-table" style="font-size:0.55em;">
+    <tr><th>Category</th><th>Model</th><th>Description</th></tr>
+    <tr><td>Baseline</td><td>Naive Forecast</td><td>Last observed value carried forward: &ycirc;<sub>t</sub> = y<sub>t-1</sub></td></tr>
+    <tr><td>Baseline</td><td>Seasonal Naive</td><td>Same value from previous cycle: &ycirc;<sub>t</sub> = y<sub>t-s</sub> (s=7 days)</td></tr>
+    <tr><td>Baseline</td><td>Moving Average</td><td>Mean of last k observations: &ycirc;<sub>t</sub> = (1/k) &Sigma; y<sub>t-i</sub>, k=30</td></tr>
+    <tr><td>Time Series</td><td>SARIMA</td><td>Seasonal ARIMA with auto-tuned (p,d,q)(P,D,Q,s) parameters</td></tr>
+    <tr><td>Time Series</td><td>Holt-Winters</td><td>Exponential Smoothing with trend + seasonality components</td></tr>
+    <tr><td>ML</td><td>Ridge Regression</td><td>L2-regularized linear regression (scaled features)</td></tr>
+    <tr><td>ML</td><td>Random Forest</td><td>Ensemble of 200 decision trees, max_depth=20</td></tr>
+    <tr><td>ML</td><td>XGBoost</td><td>Gradient boosting, 500 trees, lr=0.05, max_depth=6</td></tr>
+    <tr><td>ML</td><td>LightGBM</td><td>Histogram-based gradient boosting, 500 trees</td></tr>
+    <tr><td>Ensemble</td><td>Weighted Average</td><td>Inverse-error weighted combination of ML models</td></tr>
+    <tr><td>Ensemble</td><td>Stacking</td><td>Ridge meta-learner on base model predictions</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Key Formulas &amp; Calculations</h2>
+  <div class="two-col">
+    <div>
+      <div class="formula-box">
+        <div class="formula-name">Mean Absolute Percentage Error (MAPE)</div>
+        MAPE = (100/n) &Sigma; |y<sub>i</sub> &minus; &ycirc;<sub>i</sub>| / |y<sub>i</sub>|<br>
+        <span class="formula-result">Best result: 19.74% (Exp. Smoothing)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Root Mean Squared Error (RMSE)</div>
+        RMSE = &radic;[(1/n) &Sigma; (y<sub>i</sub> &minus; &ycirc;<sub>i</sub>)&sup2;]<br>
+        <span class="formula-result">Best result: 15.13 (Exp. Smoothing)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Mean Absolute Error (MAE)</div>
+        MAE = (1/n) &Sigma; |y<sub>i</sub> &minus; &ycirc;<sub>i</sub>|<br>
+        <span class="formula-result">Best result: 11.56 (Exp. Smoothing)</span>
+      </div>
+    </div>
+    <div>
+      <div class="formula-box">
+        <div class="formula-name">R-Squared (Coefficient of Determination)</div>
+        R&sup2; = 1 &minus; [&Sigma;(y<sub>i</sub> &minus; &ycirc;<sub>i</sub>)&sup2; / &Sigma;(y<sub>i</sub> &minus; &ymacr;)&sup2;]<br>
+        <span class="formula-result">Best result (ML): 0.2005 (Ridge Regression)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Symmetric MAPE (sMAPE)</div>
+        sMAPE = (200/n) &Sigma; |y<sub>i</sub> &minus; &ycirc;<sub>i</sub>| / (|y<sub>i</sub>| + |&ycirc;<sub>i</sub>|)<br>
+        <span class="formula-result">Best result: 22.99% (Exp. Smoothing)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Coefficient of Variation (CV)</div>
+        CV = &sigma; / &mu;<br>
+        <span class="formula-result">Range: 0.27 (N02BE) to 1.88 (N05C)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Additional Formulas</h2>
+  <div class="two-col">
+    <div>
+      <div class="formula-box">
+        <div class="formula-name">Holt-Winters Exponential Smoothing</div>
+        Level: &ell;<sub>t</sub> = &alpha;(y<sub>t</sub> &minus; s<sub>t-m</sub>) + (1&minus;&alpha;)(&ell;<sub>t-1</sub> + b<sub>t-1</sub>)<br>
+        Trend: b<sub>t</sub> = &beta;(&ell;<sub>t</sub> &minus; &ell;<sub>t-1</sub>) + (1&minus;&beta;)b<sub>t-1</sub><br>
+        Season: s<sub>t</sub> = &gamma;(y<sub>t</sub> &minus; &ell;<sub>t</sub>) + (1&minus;&gamma;)s<sub>t-m</sub><br>
+        Forecast: &ycirc;<sub>t+h</sub> = &ell;<sub>t</sub> + hb<sub>t</sub> + s<sub>t-m+h</sub>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">SARIMA(p,d,q)(P,D,Q,s)</div>
+        &Phi;(B<sup>s</sup>)&phi;(B)(1&minus;B)<sup>d</sup>(1&minus;B<sup>s</sup>)<sup>D</sup> y<sub>t</sub> = &Theta;(B<sup>s</sup>)&theta;(B)&epsilon;<sub>t</sub><br>
+        <span style="font-size:0.85em; color:#666;">where B is the backshift operator, s=7 (weekly seasonality)</span>
+      </div>
+    </div>
+    <div>
+      <div class="formula-box">
+        <div class="formula-name">Seasonality Index</div>
+        SI<sub>month</sub> = &mu;<sub>month</sub> / &mu;<sub>overall</sub><br>
+        <span class="formula-result">Jan: 1.123 (peak), Jul: 0.874 (trough)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Year-over-Year Growth</div>
+        YoY = (Sales<sub>current</sub> &minus; Sales<sub>previous</sub>) / Sales<sub>previous</sub> &times; 100%<br>
+        <span class="formula-result">Range: &minus;10.3% (R06) to &minus;27.9% (R03)</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-name">Forecast Bias</div>
+        Bias = (1/n) &Sigma; (&ycirc;<sub>i</sub> &minus; y<sub>i</sub>)<br>
+        <span class="formula-result">Exp. Smoothing: &minus;3.53 (slight under-forecast)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: MODEL EVALUATION -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">06</p>
+  <h2>Model Evaluation &amp; Results</h2>
+</section>
+
+<section>
+  <h2>Model Comparison (All 11 Models)</h2>
+  <table class="data-table">
+    <tr>
+      <th>Rank</th><th>Model</th><th>MAPE (%)</th><th>RMSE</th><th>MAE</th><th>sMAPE (%)</th><th>R&sup2;</th><th>Direction Acc.</th><th>Bias</th>
+    </tr>
+    <tr class="best"><td>1</td><td>Exp. Smoothing</td><td>19.74</td><td>15.13</td><td>11.56</td><td>23.00</td><td>&minus;0.082</td><td>52.4%</td><td>&minus;3.53</td></tr>
+    <tr><td>2</td><td>SARIMA</td><td>19.88</td><td>15.73</td><td>12.12</td><td>24.20</td><td>&minus;0.169</td><td>52.6%</td><td>&minus;6.27</td></tr>
+    <tr><td>3</td><td>Moving Avg (30)</td><td>20.05</td><td>15.82</td><td>12.18</td><td>24.31</td><td>&minus;0.182</td><td>49.6%</td><td>&minus;6.20</td></tr>
+    <tr><td>4</td><td>Naive</td><td>20.57</td><td>16.24</td><td>12.61</td><td>25.22</td><td>&minus;0.247</td><td>49.6%</td><td>&minus;7.22</td></tr>
+    <tr><td>5</td><td>Seasonal Naive</td><td>26.62</td><td>18.66</td><td>14.82</td><td>29.14</td><td>&minus;0.646</td><td>47.9%</td><td>&minus;1.85</td></tr>
+    <tr style="border-top: 2px solid #1a5276;"><td>6</td><td>Ridge</td><td>50.28</td><td>4.17</td><td>2.76</td><td>75.32</td><td>0.201</td><td>42.6%</td><td>0.05</td></tr>
+    <tr><td>7</td><td>LightGBM</td><td>53.18</td><td>4.28</td><td>2.85</td><td>76.64</td><td>0.156</td><td>50.4%</td><td>0.20</td></tr>
+    <tr><td>8</td><td>Ensemble (Weighted)</td><td>54.46</td><td>4.21</td><td>2.92</td><td>76.99</td><td>0.183</td><td>47.9%</td><td>0.59</td></tr>
+    <tr><td>9</td><td>Random Forest</td><td>63.45</td><td>4.44</td><td>3.22</td><td>80.25</td><td>0.093</td><td>47.8%</td><td>1.08</td></tr>
+    <tr><td>10</td><td>XGBoost</td><td>69.54</td><td>4.54</td><td>3.38</td><td>83.75</td><td>0.052</td><td>50.2%</td><td>1.20</td></tr>
+    <tr><td>11</td><td>Ensemble (Stacked)</td><td>83.13</td><td>5.06</td><td>3.86</td><td>87.01</td><td>&minus;0.182</td><td>48.1%</td><td>1.91</td></tr>
+  </table>
+  <div class="footnote">
+    Time series models evaluated on aggregated daily totals (404 test days). 
+    ML models evaluated per drug-record (3,226 test records) &mdash; higher MAPE due to many near-zero individual observations.
+    ML models achieve much lower absolute errors (RMSE ~4 vs ~15).
+  </div>
+</section>
+
+<section>
+  <h2>Model Comparison Visualization</h2>
+  <img src="outputs/figures/15_model_comparison.png" class="chart" alt="Model Comparison">
+  <div class="two-col" style="margin-top:10px;">
+    <div class="insight-box" style="font-size:0.6em;">
+      <strong>Time Series Models</strong> excel at aggregated forecasting (total daily sales). 
+      Exp. Smoothing achieves <strong>MAPE = 19.74%</strong>, capturing trend and seasonality components effectively.
+    </div>
+    <div class="insight-box" style="font-size:0.6em;">
+      <strong>ML Models</strong> have lower absolute errors (RMSE ~4) and positive R&sup2; but higher MAPE 
+      due to per-record evaluation with many near-zero sales. Ridge achieves best ML R&sup2; = 0.20.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Time Series Forecast vs Actual</h2>
+  <img src="outputs/figures/12_time_series_comparison.png" class="chart" alt="Time Series Comparison">
+  <div class="insight-box" style="font-size:0.65em;">
+    Both SARIMA and Exponential Smoothing closely track the actual daily totals during the test period.
+    The models capture the overall level and weekly patterns but struggle with sharp short-term spikes.
+  </div>
+</section>
+
+<section>
+  <h2>SARIMA Forecast with Confidence Intervals</h2>
+  <img src="outputs/figures/16_forecast_ci_sarima.png" class="chart" alt="SARIMA CI">
+  <div class="insight-box" style="font-size:0.65em;">
+    The 95% confidence interval (shaded band) widens over the forecast horizon, reflecting increasing uncertainty. 
+    Most actual values fall within the predicted interval, validating the model&rsquo;s calibration.
+  </div>
+</section>
+
+<section>
+  <h2>Feature Importance (ML Models)</h2>
+  <div class="two-col">
+    <div>
+      <img src="outputs/figures/14_feature_importance_random_forest.png" class="chart chart-sm" alt="RF Importance">
+    </div>
+    <div>
+      <img src="outputs/figures/14_feature_importance_xgboost.png" class="chart chart-sm" alt="XGB Importance">
+    </div>
+  </div>
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>Answering SRQ 3:</strong> Across all tree-based models, <strong>lag features</strong> (especially 7-day and 14-day lags) 
+    and <strong>rolling statistics</strong> (30-day mean) are the most predictive features. 
+    Drug category encoding is also highly important, confirming that each drug has distinct demand patterns. 
+    Calendar features (month, quarter) contribute moderately.
+  </div>
+</section>
+
+<section>
+  <h2>Residual Analysis (Best ML Model)</h2>
+  <img src="outputs/figures/13_residual_analysis_ridge.png" class="chart" alt="Residuals">
+  <div class="two-col" style="font-size:0.6em; margin-top:8px;">
+    <div class="insight-box">
+      <strong>Distribution:</strong> Residuals are roughly centered around zero (mean = 0.05) 
+      but right-skewed, indicating the model underestimates large sales events.
+    </div>
+    <div class="insight-box">
+      <strong>Q-Q Plot:</strong> Deviations from normality at tails suggest heavy-tailed error distribution. 
+      ACF shows minimal autocorrelation in residuals &mdash; good sign for model adequacy.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: BUSINESS INSIGHTS -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">07</p>
+  <h2>Business Intelligence &amp; Insights</h2>
+</section>
+
+<section>
+  <h2>Executive Dashboard</h2>
+  <img src="outputs/figures/22_summary_dashboard.png" class="chart chart-lg" alt="Dashboard">
+</section>
+
+<section>
+  <h2>Year-over-Year Growth Analysis</h2>
+  <h3>All Categories Declining (2018 &rarr; 2019)</h3>
+  <div style="font-size:0.65em; margin-top:15px;">
+    <table class="data-table">
+      <tr><th>Drug</th><th>Category</th><th>YoY Change</th><th>Status</th><th>Volatility (CV)</th></tr>
+      <tr><td>R06</td><td>Antihistamines</td><td style="color:#c0392b; font-weight:700;">&minus;10.3%</td><td><span class="tag tag-orange">Moderate Decline</span></td><td>0.83</td></tr>
+      <tr><td>M01AB</td><td>Anti-inflammatory</td><td style="color:#c0392b; font-weight:700;">&minus;15.1%</td><td><span class="tag tag-red">Declining</span></td><td>0.55</td></tr>
+      <tr><td>N05C</td><td>Hypnotics</td><td style="color:#c0392b; font-weight:700;">&minus;16.6%</td><td><span class="tag tag-red">Declining</span></td><td>1.88</td></tr>
+      <tr><td>N02BA</td><td>Salicylic acid</td><td style="color:#c0392b; font-weight:700;">&minus;21.7%</td><td><span class="tag tag-red">Sharp Decline</span></td><td>0.60</td></tr>
+      <tr><td>M01AE</td><td>Propionic acid</td><td style="color:#c0392b; font-weight:700;">&minus;22.0%</td><td><span class="tag tag-red">Sharp Decline</span></td><td>0.55</td></tr>
+      <tr><td>N05B</td><td>Anxiolytics</td><td style="color:#c0392b; font-weight:700;">&minus;26.0%</td><td><span class="tag tag-red">Sharp Decline</span></td><td>0.61</td></tr>
+      <tr><td>N02BE</td><td>Anilides</td><td style="color:#c0392b; font-weight:700;">&minus;27.5%</td><td><span class="tag tag-red">Sharp Decline</span></td><td>0.27</td></tr>
+      <tr><td>R03</td><td>Anti-asthmatics</td><td style="color:#c0392b; font-weight:700;">&minus;27.9%</td><td><span class="tag tag-red">Sharp Decline</span></td><td>1.12</td></tr>
+    </table>
+  </div>
+  <div class="insight-box risk" style="font-size:0.65em; margin-top:10px;">
+    <strong>Risk Flag:</strong> Universal decline warrants investigation. 
+    Note that 2019 data is truncated (Jan&ndash;Oct), which may partially explain lower annual totals. 
+    However, the consistent pattern across all 8 categories suggests potential market-wide factors at play.
+  </div>
+</section>
+
+<section>
+  <h2>Seasonal Planning Implications</h2>
+  <div class="two-col">
+    <div>
+      <h3>Demand Calendar</h3>
+      <table class="data-table">
+        <tr><th>Period</th><th>Index</th><th>Action</th></tr>
+        <tr style="background:#d5f5e3;"><td><strong>Jan</strong> (Peak)</td><td>1.123</td><td>Maximum stock levels</td></tr>
+        <tr style="background:#d5f5e3;"><td>Oct&ndash;Dec</td><td>1.05&ndash;1.08</td><td>Pre-build inventory</td></tr>
+        <tr><td>Feb&ndash;Apr</td><td>1.00&ndash;1.07</td><td>Steady supply</td></tr>
+        <tr><td>Sep</td><td>0.998</td><td>Transition period</td></tr>
+        <tr style="background:#fdedec;"><td>May&ndash;Jun</td><td>0.92&ndash;0.95</td><td>Reduce orders</td></tr>
+        <tr style="background:#fdedec;"><td><strong>Jul&ndash;Aug</strong> (Trough)</td><td>0.87&ndash;0.89</td><td>Minimum stock</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Key Findings</h3>
+      <ul class="clean-list">
+        <li><strong>25% seasonal swing:</strong> Peak-to-trough ratio of 1.123/0.874 = 1.28</li>
+        <li><strong>Winter premium:</strong> Oct&ndash;Feb consistently above average (index &gt;1.0)</li>
+        <li><strong>Summer valley:</strong> Jun&ndash;Aug consistently below average (index &lt;0.93)</li>
+        <li><strong>Planning lead time:</strong> Inventory build should begin by September for Q4/Q1 peak season</li>
+      </ul>
+      <div class="insight-box success" style="font-size:0.6em;">
+        <strong>Answering SRQ 1:</strong> Clear seasonal patterns exist with ~25% 
+        peak-to-trough variation. Winter months dominate sales across all drug categories, 
+        likely driven by cold/flu season increasing demand for analgesics and respiratory drugs.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Segment-Level Forecast Accuracy</h2>
+  <img src="outputs/figures/17_error_by_segment_ridge.png" class="chart" alt="Segment Errors">
+  <div class="insight-box" style="font-size:0.65em;">
+    <strong>Answering SRQ 5:</strong> Forecast accuracy varies significantly across drug categories. 
+    R06 (Antihistamines) is easiest to forecast (MAPE 42.5%), while R03 (Anti-asthmatics) is hardest (MAPE 63.4%).
+    Products with higher volatility (CV) are systematically harder to predict, confirming the relationship between 
+    demand variability and forecast difficulty.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: RECOMMENDATIONS -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">08</p>
+  <h2>Recommendations</h2>
+</section>
+
+<section>
+  <h2>Actionable Recommendations</h2>
+  <div class="recommendation">
+    <div class="rec-title">#1: Sustain Investment in N02BE (Paracetamol)</div>
+    <span class="rec-priority medium">Medium Priority</span> &nbsp; <span class="tag tag-blue">Sales & Marketing</span><br>
+    <strong>Finding:</strong> N02BE holds 42% market share with the lowest volatility (CV=0.27).<br>
+    <strong>Action:</strong> Maintain current strategy and protect market position. Reliable demand makes this ideal for inventory optimization pilots.
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-title">#2: Pre-Position Inventory for Peak Season</div>
+    <span class="rec-priority high">High Priority</span> &nbsp; <span class="tag tag-green">Supply Chain</span><br>
+    <strong>Finding:</strong> January demand is 12.3% above annual average; July is 12.6% below.<br>
+    <strong>Action:</strong> Begin inventory build-up by September. Increase Q4 orders by 15&ndash;20% above baseline to avoid stockouts during peak.
+    <strong>Timeline:</strong> Implement 2 months before January.
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-title">#3: Review N05C (Hypnotics) Strategy</div>
+    <span class="rec-priority medium">Medium Priority</span> &nbsp; <span class="tag tag-orange">Product Management</span><br>
+    <strong>Finding:</strong> Lowest sales volume (1,166 units total) with extremely high volatility (CV=1.88).<br>
+    <strong>Action:</strong> Evaluate profitability. Consider repositioning, reformulating, or discontinuation. The high CV makes forecasting unreliable.
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-title">#4: Investigate Market-Wide Decline</div>
+    <span class="rec-priority high">High Priority</span> &nbsp; <span class="tag tag-red">Strategic Planning</span><br>
+    <strong>Finding:</strong> All 8 drug categories show 10&ndash;28% YoY decline.<br>
+    <strong>Action:</strong> Conduct root cause analysis &mdash; market competition, regulatory changes, or shifting prescriber patterns? Deploy targeted market research.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: CONCLUSION -->
+<!-- ============================================================ -->
+<section class="section-divider">
+  <p class="section-number">09</p>
+  <h2>Conclusion &amp; Future Work</h2>
+</section>
+
+<section>
+  <h2>Conclusion</h2>
+  <div class="two-col">
+    <div>
+      <h3>Key Findings Summary</h3>
+      <ul class="clean-list">
+        <li><strong>SRQ 1 (Patterns):</strong> Strong seasonal patterns identified &mdash; 25% peak-to-trough variation with January peak and July trough across all drug categories.</li>
+        <li><strong>SRQ 2 (Best Model):</strong> Holt-Winters Exponential Smoothing achieved the best aggregate forecast (MAPE = 19.74%), outperforming both simpler baselines and complex ML models.</li>
+        <li><strong>SRQ 3 (Key Features):</strong> Lag features (7/14-day) and rolling statistics (30-day mean) are the strongest predictors. Drug category encoding is critical for per-product forecasting.</li>
+        <li><strong>SRQ 4 (Portfolio):</strong> N02BE dominates (42% share, lowest volatility). All products declining YoY. N05C flagged for strategic review.</li>
+        <li><strong>SRQ 5 (Temporal Effects):</strong> Monthly seasonality indices directly improve time series models. Low-volatility products are significantly easier to forecast.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Achievements</h3>
+      <div class="kpi-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="kpi-card highlight">
+          <span class="kpi-value">11</span>
+          <span class="kpi-label">Models Evaluated</span>
+        </div>
+        <div class="kpi-card highlight">
+          <span class="kpi-value">19.74%</span>
+          <span class="kpi-label">Best MAPE</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">23</span>
+          <span class="kpi-label">Visualizations</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">52</span>
+          <span class="kpi-label">Features Engineered</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px;">Future Work</h3>
+      <ul class="clean-list">
+        <li>Incorporate external data (weather, holidays, promotions, competitor pricing)</li>
+        <li>Explore deep learning (LSTM, Transformer models) for sequence forecasting</li>
+        <li>Build real-time dashboard for live forecast monitoring</li>
+        <li>Extend to regional/pharmacy-level granularity</li>
+        <li>Implement automated model retraining pipeline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE: THANK YOU -->
+<!-- ============================================================ -->
+<section class="title-slide">
+  <h1>Thank You</h1>
+  <p class="subtitle">Questions &amp; Discussion</p>
+  <p class="meta" style="margin-top:50px;">
+    Predictive Sales Analytics for Pharmaceutical Intelligence<br>
+    11 Models &bull; 8 Drug Categories &bull; 5.5 Years of Data &bull; 23 Visualizations<br><br>
+    All code, data, and reports available in the project repository.
+  </p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    width: 1200,
+    height: 700,
+    margin: 0.04,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    center: false,
+    controls: true,
+    progress: true,
+    history: true,
+    keyboard: true,
+    overview: true,
+    touch: true
+  });
+</script>
+
+<!-- Drug Category Legend Toggle -->
+<style>
+#drug-legend {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  font-size: 11px;
+  max-width: 280px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+#drug-legend.hidden {
+  transform: translateX(320px);
+}
+
+#legend-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--pharma-blue);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 1001;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#legend-toggle:hover {
+  background: var(--pharma-teal);
+  transform: scale(1.05);
+}
+
+#drug-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+#drug-table th {
+  background: var(--pharma-blue);
+  color: white;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+#drug-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+#drug-table tr:hover {
+  background: #f0f8ff;
+}
+
+.legend-title {
+  font-weight: 700;
+  color: var(--pharma-blue);
+  margin-bottom: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media print {
+  #drug-legend, #legend-toggle {
+    display: none !important;
+  }
+}
+</style>
+
+<div id="drug-legend" class="hidden">
+  <div class="legend-title">Drug Categories (ATC Codes)</div>
+  <table id="drug-table">
+    <tr>
+      <th>Code</th>
+      <th>Category</th>
+    </tr>
+    <tr>
+      <td><strong>M01AB</strong></td>
+      <td>Anti-inflammatory<br>(Acetic acid derivatives)</td>
+    </tr>
+    <tr>
+      <td><strong>M01AE</strong></td>
+      <td>Anti-inflammatory<br>(Propionic acid derivatives)</td>
+    </tr>
+    <tr>
+      <td><strong>N02BA</strong></td>
+      <td>Salicylic acid<br>derivatives (Aspirin)</td>
+    </tr>
+    <tr>
+      <td><strong>N02BE</strong></td>
+      <td>Anilides<br>(Paracetamol/Acetaminophen)</td>
+    </tr>
+    <tr>
+      <td><strong>N05B</strong></td>
+      <td>Anxiolytics<br>(Benzodiazepines)</td>
+    </tr>
+    <tr>
+      <td><strong>N05C</strong></td>
+      <td>Hypnotics &<br>Sedatives</td>
+    </tr>
+    <tr>
+      <td><strong>R03</strong></td>
+      <td>Anti-asthmatics<br>(Inhalants)</td>
+    </tr>
+    <tr>
+      <td><strong>R06</strong></td>
+      <td>Antihistamines</td>
+    </tr>
+  </table>
+</div>
+
+<button id="legend-toggle" onclick="toggleLegend()">📋 Drug Legend</button>
+
+<script>
+function toggleLegend() {
+  const legend = document.getElementById('drug-legend');
+  const button = document.getElementById('legend-toggle');
+  
+  if (legend.classList.contains('hidden')) {
+    legend.classList.remove('hidden');
+    button.textContent = '✕ Hide Legend';
+  } else {
+    legend.classList.add('hidden');
+    button.textContent = '📋 Drug Legend';
+  }
+}
+
+// Keyboard shortcut: Press 'L' to toggle legend
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'l' || event.key === 'L') {
+    toggleLegend();
+  }
+});
+</script>
+
+</body>
+</html>

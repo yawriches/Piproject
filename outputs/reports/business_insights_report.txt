@@ -1,0 +1,131 @@
+================================================================================
+PHARMACEUTICAL SALES INTELLIGENCE REPORT
+Generated: 2026-03-04 23:35:56
+================================================================================
+
+EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+  Forecast Accuracy (MAPE): 19.74%
+  Model R-squared:          -0.0821
+  Best Model:               Exp_Smoothing
+  Total Historical Revenue: $106,576
+  Products Analyzed:        8
+  Regions Covered:          1
+  Date Range:               2014-04-02 to 2019-10-08
+
+
+A. PRODUCT PERFORMANCE ANALYSIS
+--------------------------------------------------------------------------------
+
+  Product Rankings (by total units):
+     1. N02BE                     Units:     44,995  Avg:     22.3  CV: 0.27  Rev: $44,995
+     2. N05B                      Units:     17,591  Avg:      8.7  CV: 0.61  Rev: $17,591
+     3. R03                       Units:     11,115  Avg:      5.5  CV: 1.12  Rev: $11,115
+     4. M01AB                     Units:     10,198  Avg:      5.1  CV: 0.55  Rev: $10,198
+     5. M01AE                     Units:      7,885  Avg:      3.9  CV: 0.55  Rev: $7,885
+     6. N02BA                     Units:      7,689  Avg:      3.8  CV: 0.60  Rev: $7,689
+     7. R06                       Units:      5,937  Avg:      2.9  CV: 0.83  Rev: $5,937
+     8. N05C                      Units:      1,166  Avg:      0.6  CV: 1.88  Rev: $1,166
+
+  Year-over-Year Growth (2018 -> 2019):
+    R06                          -10.3%  (DOWN)
+    M01AB                        -15.1%  (DOWN)
+    N05C                         -16.6%  (DOWN)
+    N02BA                        -21.7%  (DOWN)
+    M01AE                        -22.0%  (DOWN)
+    N05B                         -26.0%  (DOWN)
+    N02BE                        -27.5%  (DOWN)
+    R03                          -27.9%  (DOWN)
+
+  BCG Classification:
+    M01AB                     -> STAR            (Growth: -15.1%, Share: 10.1%)
+    M01AE                     -> DOG             (Growth: -22.0%, Share: 7.2%)
+    N02BA                     -> QUESTION MARK   (Growth: -21.7%, Share: 5.8%)
+    N02BE                     -> CASH COW        (Growth: -27.5%, Share: 40.1%)
+    N05B                      -> CASH COW        (Growth: -26.0%, Share: 16.0%)
+    N05C                      -> QUESTION MARK   (Growth: -16.6%, Share: 1.3%)
+    R03                       -> CASH COW        (Growth: -27.9%, Share: 12.4%)
+    R06                       -> QUESTION MARK   (Growth: -10.3%, Share: 7.1%)
+
+
+B. REGIONAL ANALYSIS
+--------------------------------------------------------------------------------
+
+  Regional Performance:
+    All                  Units:    106,576  Share: 100.0%  Rev: $106,576
+
+
+D. SEASONAL PLANNING
+--------------------------------------------------------------------------------
+
+  Monthly Seasonality Index:
+    Jan: 1.123  ++++++++++++++++++++++++  
+    Feb: 1.073  ++++++++++++++++++++++  
+    Mar: 1.044  +++++++++++++++++++++  
+    Apr: 0.998  +++++++++++++++++++  
+    May: 0.954  ++++++++++++++++++  
+    Jun: 0.922  ++++++++++++++++  
+    Jul: 0.874  ++++++++++++++  
+    Aug: 0.888  +++++++++++++++  
+    Sep: 0.998  +++++++++++++++++++  
+    Oct: 1.082  +++++++++++++++++++++++  
+    Nov: 1.050  +++++++++++++++++++++  
+    Dec: 1.067  ++++++++++++++++++++++  
+
+  Peak month:   Jan (index: 1.123)
+  Trough month: Jul (index: 0.874)
+
+
+E. RISK FLAGS
+--------------------------------------------------------------------------------
+  [!] DECLINING: M01AB (-15.1% YoY)
+  [!] DECLINING: M01AE (-22.0% YoY)
+  [!] DECLINING: N02BA (-21.7% YoY)
+  [!] DECLINING: N02BE (-27.5% YoY)
+  [!] DECLINING: N05B (-26.0% YoY)
+  [!] DECLINING: N05C (-16.6% YoY)
+  [!] DECLINING: R03 (-27.9% YoY)
+  [!] DECLINING: R06 (-10.3% YoY)
+  [!] HIGH VOLATILITY: M01AB (CV=0.55)
+  [!] HIGH VOLATILITY: M01AE (CV=0.55)
+  [!] HIGH VOLATILITY: N02BA (CV=0.60)
+  [!] HIGH VOLATILITY: N05B (CV=0.61)
+  [!] HIGH VOLATILITY: N05C (CV=1.88)
+  [!] HIGH VOLATILITY: R03 (CV=1.12)
+  [!] HIGH VOLATILITY: R06 (CV=0.83)
+
+
+F. ACTIONABLE RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+  RECOMMENDATION #1: Sustain investment in N02BE
+  - FINDING:  N02BE is the top-selling product
+  - ACTION:   Maintain current strategy; protect market position
+  - PRIORITY: Medium
+  - OWNER:    Sales & Marketing
+
+  RECOMMENDATION #2: Review strategy for N05C
+  - FINDING:  N05C has the lowest sales volume
+  - ACTION:   Evaluate profitability; consider repositioning or discontinuation
+  - PRIORITY: Medium
+  - OWNER:    Product Management
+
+  RECOMMENDATION #3: Pre-position inventory for peak season
+  - FINDING:  Peak demand in Jan
+  - ACTION:   Increase inventory orders 6-8 weeks before peak
+  - PRIORITY: High
+  - TIMELINE: 2 months before Jan
+  - OWNER:    Supply Chain
+
+
+G. KEY DATA INSIGHTS
+--------------------------------------------------------------------------------
+  1. Total units sold: 106,576 | Average daily: 53
+  2. Top product: N02BE with 44,995 total units
+  3. Strongest correlation with units: monthly_seasonality_index (r=0.069)
+  4. Peak sales month: Jan
+  5. Star products (high growth, high share): M01AB
+
+================================================================================
+END OF REPORT
+================================================================================

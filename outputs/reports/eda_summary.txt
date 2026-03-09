@@ -1,0 +1,60 @@
+================================================================================
+STATISTICAL SUMMARY
+================================================================================
+
+DATASET OVERVIEW:
+  Total records: 16,128
+  Columns: 52
+  Date range: 2014-04-02 to 2019-10-08
+  Total days: 2015
+  Unique products: 8
+  Unique regions: 1
+
+NUMERICAL SUMMARIES:
+------------------------------------------------------------
+
+  UNITS:
+    Mean:           6.61
+    Median:         4.00
+    Std:            7.47
+    Min:            0.00
+    Max:           26.55
+    Skew:          1.598
+    Kurt:          1.565
+
+  PRICE:
+    Mean:           1.00
+    Median:         1.00
+    Std:            0.00
+    Min:            1.00
+    Max:            1.00
+    Skew:          0.000
+    Kurt:          0.000
+
+  PROMOTION:
+    Mean:           0.00
+    Median:         0.00
+    Std:            0.00
+    Min:            0.00
+    Max:            0.00
+    Skew:          0.000
+    Kurt:          0.000
+
+  REVENUE:
+    Mean:           6.61
+    Median:         4.00
+    Std:            7.47
+    Min:            0.00
+    Max:           26.55
+    Skew:          1.598
+    Kurt:          1.565
+
+KEY INSIGHTS:
+------------------------------------------------------------
+  1. Total units sold: 106,576 | Average daily: 53
+  2. Top product: N02BE with 44,995 total units
+  3. Strongest correlation with units: monthly_seasonality_index (r=0.069)
+  4. Peak sales month: Jan
+  5. Star products (high growth, high share): M01AB
+
+================================================================================
